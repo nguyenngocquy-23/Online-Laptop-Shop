@@ -1,0 +1,233 @@
+.container {
+  padding: 4rem;
+  margin: 20px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cartContainer {
+  width: 60%;
+}
+
+.checkoutContainer {
+  width: 35%;
+  min-height: 100vh;
+  background-color: #175496;
+  border-radius: 20px;
+  color: white;
+  padding: 20px 30px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  margin: 10px 0;
+  border-radius: 10px;
+  transition: all .3s ease;
+  border-bottom: 2px solid #ccc;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.item .image {
+  width: 50px;
+}
+
+.item:hover {
+  transform: scale(1.02);
+}
+
+.item .info {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  margin-left: 20px;
+  gap: 10px;
+}
+
+.item .feature {
+  display: flex;
+  position: absolute;
+  right: 20px;
+  gap: 10px;
+}
+
+
+.feature button {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 4px;
+  font-size: 16px;
+  transition: all 0.5s ease;
+}
+
+.feature button:disabled:hover {
+  cursor: default;
+  background-color: white;
+  transform: none;
+}
+.feature button:hover {
+  cursor: pointer;
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.feature .removeBtn:hover {
+  background-color: #f12b2b;
+  color: white;
+}
+
+.feature p {
+  margin: 0;
+  font-weight: bold;
+  min-width: 20px;
+  text-align: center;
+}
+
+.itemName {
+  font-weight: bold;
+}
+
+.total {
+  font-size: 1.25rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.formGroup {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+  outline: 2px solid #007bff;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: white;
+  opacity: 0.5;
+  /* Đảm bảo không bị mờ */
+}
+
+.formGroup input,
+.formGroup textarea {
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.paymentMethods {
+  margin: 16px 0;
+}
+
+.methodContainer {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+}
+
+.paymentMethods .method input {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.paymentMethods .method .background {
+  width: 100%;
+  height: 100%;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+}
+
+.paymentMethods .method.checked {
+  border: 2px solid #fff;
+}
+
+.paymentMethods .method {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.paymentMethods label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.backBtn {
+  display: flex;
+  background-color: #007bff;
+  color: white;
+  padding: 15px 20px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.checkoutBtn {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #007bff;
+  color: white;
+  padding: 15px 20px;
+  margin: 20px auto;
+  margin-top: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.checkoutBtn:hover,
+.backBtn:hover {
+  background-color: #0a64c5;
+  transform: translateY(-2px);
+}
+
+.checkoutBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}

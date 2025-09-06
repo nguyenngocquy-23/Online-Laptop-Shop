@@ -1,0 +1,37 @@
+.container {
+  padding: 2rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  scroll-margin-top: 50px; 
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.paragraph {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.6;
+}

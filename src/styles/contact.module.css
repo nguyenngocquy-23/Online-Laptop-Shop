@@ -1,0 +1,49 @@
+.container {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: #f8f9fa;
+  scroll-margin-top: 50px; 
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+.form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: 2px solid #007bff;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+}
+
+.submitBtn:hover {
+  transform: translate(-3px, -3px) scale(1.03);
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+}
+
+.submitBtn {
+  font-size: 15px;
+  padding: 0.75rem 2.5rem;
+  background: #4e54c8;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transform: scale(1) translate(0);
+  transition: all .3s ease;
+}

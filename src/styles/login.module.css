@@ -1,0 +1,89 @@
+.auth-container {
+    width: 100%;
+    height: 100vh;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    display: flex;
+    overflow: hidden;
+}
+
+.background {
+    width: 50%;
+    flex: 1;
+    background: url("/public/background.jpg") no-repeat center;
+    background-position: center;
+    background-size: cover;
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 50%;
+    flex: 1;
+}
+
+.auth-form {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.auth-form input:focus {
+    outline: 2px solid #007bff;
+}
+
+.auth-form input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: .5rem;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+.auth-form .submitBtn {
+    padding: 10px;
+    font-size: 16px;
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.auth-form .submitBtn:hover {
+    background-color: #084bd6;
+}
+
+.auth-container p {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.auth-container a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+.auth-container a:hover {
+    text-decoration: underline;
+}
+
+.passwordContainer{
+    position: relative;
+}
+
+.showPassword{
+    position: absolute;
+    right: 10px;
+    background-color: transparent;
+    top: 50%;
+    transform: translateY(-50%);
+    outline: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}

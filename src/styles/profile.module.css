@@ -1,0 +1,149 @@
+.profile_container {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 4rem;
+    margin: 20px auto;
+    font-family: sans-serif;
+    height: 100vh;
+}
+
+.profile_left,
+.profile_right {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.profile_left {
+    width: 35%;
+}
+
+.profile_right {
+    width: 65%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.account_info,
+.change-password {
+    margin-bottom: 2rem;
+}
+
+.title {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.profile_left input {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.profile_container .button {
+    padding: 0.5rem 1rem;
+    background-color: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.profile_container .button:hover {
+    background-color: #1565c0;
+}
+
+.order_list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+    height: 85%;
+    overflow: auto;
+}
+
+.order_item {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.order_item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.order_item p {
+    margin: 6px 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.order_item strong {
+    color: #1a1a1a;
+}
+
+.button {
+    margin-top: 12px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+.search_order {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.search_order {
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+}
+
+.status, .createdAt{
+    padding: 5px 20px;
+    background-color: #ccc;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.passwordContainer{
+    position: relative;
+}
+
+.showPassword{
+    position: absolute;
+    right: 10px;
+    background-color: transparent;
+    top: 50%;
+    transform: translateY(-50%);
+    outline: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
