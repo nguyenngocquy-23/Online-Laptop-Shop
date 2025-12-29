@@ -21,6 +21,14 @@ const Profile = () => {
     }
   }, [dispatch]);
 
+  useEffect(() => {
+    document.body.style.overflowY = "hidden";
+
+    return () => {
+      document.body.style.overflowY = "auto";
+    };
+  }, []);
+
   const [username, setUsername] = useState(user.data.username || "");
   const [email, setEmail] = useState(user.data.email || "");
   const [phone, setPhone] = useState(user.data.email || "");

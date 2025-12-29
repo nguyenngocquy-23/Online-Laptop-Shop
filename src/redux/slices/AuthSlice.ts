@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { API_URLS } from "../../env";
 
 // Định nghĩa kiểu dữ liệu người dùng
 interface User {
@@ -33,7 +34,7 @@ export const loginUser = createAsyncThunk(
   ) => {
     try {
       // Gọi API đăng nhập
-      const response = await axios.post("http://localhost:8080/api/login", {
+      const response = await axios.post(API_URLS.LOGIN, {
         username,
         password,
       });
@@ -45,7 +46,7 @@ export const loginUser = createAsyncThunk(
 
       // Gọi API lấy thông tin user
       const userResponse = await axios.post(
-        "http://localhost:8080/api/user",
+        API_URLS.USER,
         { username, password },
         {
           headers: {

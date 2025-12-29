@@ -1,5 +1,7 @@
 // src/env.ts
-const BASE_DOMAIN = "http://localhost:8080/spring"; // <-- chỉ cần sửa chỗ này
+// const BASE_DOMAIN = "http://localhost:8080/spring";
+// deployment
+const BASE_DOMAIN = "https://sell-laptop-production.up.railway.app/spring";
 
 export const API_URLS = {
   BASE: BASE_DOMAIN,

@@ -8,7 +8,8 @@ import { FaMessage, FaXmark } from "react-icons/fa6";
 import axios from "axios";
 
 const Chat = () => {
-  const user = useSelector((state: RootState) => state.auth.user);
+  const userJson = sessionStorage.getItem("user");
+  const user = userJson ? JSON.parse(userJson) : null;
   const [messages, setMessages] = useState<
     { username: string; content: string }[]
   >([]);
@@ -23,56 +24,122 @@ const Chat = () => {
   const [isFillInput, setIsFillInput] = useState(false);
   const [page, setPage] = useState(0);
   const scrollPositionRef = useRef<number>(0);
+  const [ws, setWs] = useState<WebSocket | null>(null);
 
+
+  // useEffect(() => {
+  //   if (!user) return;
+
+  //   const socket = new SockJS("http://localhost:8080/ws");
+  //   const stomp = new Client({
+  //     webSocketFactory: () => socket,
+  //     reconnectDelay: 5000,
+  //     onConnect: () => {
+  //       stomp.subscribe("/topic/public", (message: any) => {
+  //         const [username, content] = message.body.split(": ", 2);
+  //         setMessages((prev) => [...prev, { username, content }]);
+  //       });
+
+  //       // Load messages from DB
+  //       loadMessages();
+  //     },
+  //   });
+
+  //   stomp.activate();
+  //   setStompClient(stomp);
+
+  //   return () => {
+  //     stomp.deactivate();
+  //   };
+  // }, [user]);
+  // useEffect(() => {
+  //   if (!user) return;
+  //   const token = sessionStorage.getItem("token");
+  //   console.log("Token:", token);
+
+  //   // const socket = new SockJS("http://localhost:8080/spring/ws");
+  //   const stomp = new Client({
+  //     brokerURL: "ws://localhost:8080/spring/ws",
+  //     connectHeaders: {
+  //       Authorization: `Bearer ${token}`,
+  //     },
+  //     onConnect: () => {
+  //       console.log("✅ Connected to WebSocket");
+
+  //       stomp.subscribe("/topic/public", (message: any) => {
+  //         const [username, content] = message.body.split(": ", 2);
+  //         setMessages((prev) => [...prev, { username, content }]);
+  //       });
+
+  //       loadMessages();
+
+  //       // 👉 chỉ set state khi connect thành công
+  //       setStompClient(stomp);
+  //     },
+  //     onStompError: (frame) => {
+  //       console.error("Broker reported error: " + frame.headers["message"]);
+  //       console.error("Additional details: " + frame.body);
+  //     },
+  //     onWebSocketError: (event) => {
+  //       console.error("WebSocket error:", event);
+  //     },
+  //   });
+
+  //   stomp.activate();
+
+  //   return () => {
+  //     stomp.deactivate();
+  //   };
+  // }, [user]);
   useEffect(() => {
-    if (!user) return;
+    const socket = new WebSocket("ws://localhost:8080/chat");
 
-    const socket = new SockJS("http://localhost:8080/ws");
-    const stomp = new Client({
-      webSocketFactory: () => socket,
-      reconnectDelay: 5000,
-      onConnect: () => {
-        stomp.subscribe("/topic/public", (message: any) => {
-          const [username, content] = message.body.split(": ", 2);
-          setMessages((prev) => [...prev, { username, content }]);
-        });
+    socket.onopen = () => {
+      console.log("✅ Connected WebSocket");
 
-        // Load messages from DB
-        loadMessages();
-      },
-    });
-
-    stomp.activate();
-    setStompClient(stomp);
-
-    return () => {
-      stomp.deactivate();
+      // sau khi connect có thể load tin nhắn cũ
+      loadMessages();
     };
+
+    socket.onmessage = (event) => {
+      console.log("📩 Message:", event.data);
+      const data = JSON.parse(event.data); // nếu server trả JSON
+      setMessages((prev) => [...prev, data]);
+    };
+
+    socket.onerror = (err) => console.error("❌ Error:", err);
+    socket.onclose = () => console.log("❌ Disconnected");
+
+    // Lưu socket vào state để sendMessage dùng
+    setWs(socket);
+
+    return () => socket.close();
   }, [user]);
 
-  const loadMessages = async () => {
-    const res = await axios.get(
-      `http://localhost:8080/spring/chat/messages?conversationId=1&page=0&limit=100`
-    );
-    const data = res.data;
-    setMessages(data.reverse());
-  };
-
+  // gửi tin nhắn qua WebSocket thường
   const sendMessage = () => {
     if (!inputMessage.trim()) return;
+    if (!ws || ws.readyState !== WebSocket.OPEN) {
+      console.warn("⚠️ WebSocket chưa kết nối");
+      return;
+    }
 
     const message = {
       conversationId: 1,
-      senderId: user?.id,
-      content: `${user?.username}: ${inputMessage}`,
+      senderId: user.data.id,
+      content: inputMessage,
     };
 
-    stompClient?.publish({
-      destination: "/app/sendMessage",
-      body: JSON.stringify(message),
-    });
-
+    ws.send(JSON.stringify(message)); // 👈 gửi JSON trực tiếp
     setInputMessage("");
+  };
+
+  const loadMessages = async () => {
+    const res = await axios.get(
+      `http://localhost:8080/spring/chat/messages?conversationId=1&page=0&limit=10`
+    );
+    const data = res.data;
+    setMessages(data.reverse());
   };
 
   const handleCheckFillInput = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -137,7 +204,7 @@ const Chat = () => {
           <>
             <div className={styles.chatContent}>
               {messages.map((msg, index) => {
-                const isMine = msg.username === user?.username;
+                const isMine = msg.username === user.data.username;
                 return (
                   <div style={{ display: "flex", alignItems: "center" }}>
                     {!isMine && (
