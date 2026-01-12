@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
-import styles from "../../styles/nav.module.css";
-import { FaCartPlus, FaUser } from "react-icons/fa";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { FaBars, FaCartPlus, FaUser } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../../redux/Store";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Link as ScrollLink } from "react-scroll";
 import { logoutUser } from "../../redux/slices/AuthSlice";
 import { fetchCartItems } from "../../redux/slices/DataSlice";
+import { AppDispatch, RootState } from "../../redux/Store";
+import styles from "../../styles/nav.module.css";
 
 const Navbar: React.FC = () => {
   const user = JSON.parse(sessionStorage.getItem("user") || "null");
@@ -16,12 +16,14 @@ const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     dispatch(fetchCartItems());
   }, [dispatch]);
 
   const handleContactClick = (field: string) => {
+    setIsOpen(false);
     if (location.pathname !== "/") {
       navigate(`/#${field}`); // chuyển về trang Home kèm hash
     } else {
@@ -45,7 +47,12 @@ const Navbar: React.FC = () => {
         <a className={styles.navbarBrand} href="/">
           Logo
         </a>
-        <div className={styles.navbarCollapse}>
+        <button className={styles.menuBtn} onClick={() => setIsOpen(!isOpen)}>
+          <FaBars />
+        </button>
+        <div
+          className={`${styles.navbarCollapse} ${isOpen ? styles.open : ""}`}
+        >
           <ul className={styles.navList}>
             <li className={styles.navItem}>
               <ScrollLink

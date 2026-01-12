@@ -47,6 +47,7 @@
 .card .info h3:hover {
     cursor: pointer;
 }
+
 .card .info h3 {
     margin-top: 10px;
     font-size: 1rem;
@@ -95,4 +96,48 @@
 .cartBtn:disabled {
     cursor: default;
     pointer-events: none;
+}
+
+/* Responsive cho màn hình nhỏ hơn 760px */
+@media (max-width: 760px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        width: 100%;
+        margin: 0;
+    }
+
+    .card img {
+        height: 120px;
+        /* nhỏ hơn so với desktop */
+    }
+
+    .card .info h3 {
+        font-size: 14px;
+    }
+
+    .card .info p {
+        font-size: 13px;
+    }
+
+    .card .actions {
+        flex-direction: column;
+        /* nút xếp dọc */
+        gap: 6px;
+    }
+
+    .heartBtn,
+    .cartBtn {
+        width: 100%;
+        /* nút full width */
+        font-size: 16px;
+        padding: 6px 0;
+    }
+
+    .cartBtn p {
+        font-size: 13px;
+    }
 }

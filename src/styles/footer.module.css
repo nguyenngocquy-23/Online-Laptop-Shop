@@ -63,3 +63,42 @@
   color: #fff;
   border-radius: 20px;
 }
+
+@media screen and (max-width: 768px) {
+  .footer {
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  .footerText {
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+    padding: 0 10px;
+  }
+
+  .navList {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+
+  .navItem {
+    width: 100%;
+  }
+
+  .navLink {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .navLink:hover {
+    border-radius: 10px;
+  }
+
+  .footerCopyright {
+    font-size: 0.75rem;
+  }
+}

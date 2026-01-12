@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import styles from "../styles/header.module.css";
+import { FaX } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
+import styles from "../styles/header.module.css";
 import ModelCanvas from "./customer/ModelCanvas";
-import { FaShuttleSpace, FaX } from "react-icons/fa6";
 
 const Header: React.FC = () => {
   const userJson = sessionStorage.getItem("user");
@@ -24,11 +24,11 @@ const Header: React.FC = () => {
   };
 
   const handleOpenModel = () => {
-    if (isLoggedIn) {
-      setIsOpenModel(true);
-    } else {
-      navigate("/login");
-    }
+    // if (isLoggedIn) {
+    setIsOpenModel(true);
+    // } else {
+    //   navigate("/login");
+    // }
   };
 
   return (
@@ -39,19 +39,25 @@ const Header: React.FC = () => {
       </video>
       {isOpenModel ? (
         <div className={styles.modelContainer}>
-          <button className={styles.closeModelBtn} title="Thoát" onClick={() => setIsOpenModel(false)}>
-            <FaX/>
+          <button
+            className={styles.closeModelBtn}
+            title="Thoát"
+            onClick={() => setIsOpenModel(false)}
+          >
+            <FaX />
           </button>
-          <ModelCanvas/>
+          <ModelCanvas />
         </div>
-      ) : ""}
+      ) : (
+        ""
+      )}
       <div className={styles.headerContent}>
-        <h1 className={styles.title}>Chào mừng đến với SellLaptop</h1>
+        <h1 className={styles.title}>Chào mừng đến với SellLap</h1>
         <p className={styles.subtitle}>
           Ở đây bạn có thể thoải mái khám phá và tìm kiếm những sản phẩm laptop
           chất lượng.
         </p>
-        <div style={{display:'flex', gap:'10px', justifyContent:'center'}}>
+        <div style={{ display: "flex", gap: "10px", justifyContent: "center" }}>
           <button className={styles.ctaButton} onClick={handleExplore}>
             Khám phá ngay
           </button>

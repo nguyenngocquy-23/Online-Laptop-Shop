@@ -12,14 +12,14 @@
   position: relative;
 }
 
-.modelContainer{
+.modelContainer {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0,0,0,0.2);
-  backdrop-filter: blur(5px); 
+  background-color: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   z-index: 100;
   display: flex;
@@ -27,11 +27,12 @@
   align-items: center;
 }
 
-.closeModelBtn:hover{
+.closeModelBtn:hover {
   transform: scale(1.1);
   cursor: pointer;
 }
-.closeModelBtn{
+
+.closeModelBtn {
   position: absolute;
   top: 100px;
   right: 50px;
@@ -49,9 +50,9 @@
   height: 100%;
   object-fit: cover;
   z-index: -1;
-}s
+}
 
-.headerContent {
+s .headerContent {
   max-width: 800px;
 }
 
@@ -92,3 +93,9 @@
   background-color: #0056b3;
 }
 
+@media (max-width: 768px) {
+  .closeModelBtn {
+    top: 80px;
+    right: 20px;
+  }
+}
